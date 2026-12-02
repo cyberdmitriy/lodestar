@@ -1,0 +1,17 @@
+{
+  "description": "lodestar: text for other people goes through the humanizer skill before a tool sends it",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*__(clickup_(create_comment|create_task_comment|update_comment|send_chat_message|update_chat_message|create_task|update_task)|slack_(send_message|send_message_draft|schedule_message|add_list_comment|update_list_comment)|create_issue_note|update_issue_note|create_merge_request_thread|create_merge_request_note|update_merge_request_note|create_note|create_draft_note|update_issue_description_patch|create_merge_request|update_merge_request|create_issue|update_issue|send_message|reply|forward|create_draft|update_draft)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"${CLAUDE_PLUGIN_ROOT}/hooks/require_humanizer.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

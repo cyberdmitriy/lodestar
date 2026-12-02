@@ -32,6 +32,21 @@ All skills are invoked as `/lodestar:<skill>`.
 | explain | `/lodestar:explain` | Developer-facing walkthrough of a change, mechanism, bug, task, decision or concept, on one concrete example |
 | session-handoff | `/lodestar:session-handoff` | End-of-session handoff in chat so a fresh agent can continue after `/clear` |
 
+## Hooks
+
+### Humanizer before sending
+
+Text for other people goes through the `humanizer` skill before a tool sends it. A `PreToolUse` hook
+(`hooks/require_humanizer.py`) runs before the tools that send or store such text: ClickUp comments
+and chat, Slack messages and drafts, GitLab notes and descriptions, email, and ClickUp task or
+GitLab issue and MR descriptions. It reads the session transcript and denies the call unless the
+humanizer skill (a `Skill` call, or a `/humanizer` command) ran after the last message that was sent.
+One run covers one message. Messages to other Claude sessions (`mcp__ccd_*`) are not checked.
+
+It checks that the humanizer ran, not that the text sent is its output, and a draft posted by hand
+never reaches a tool. Needs the [humanizer](https://github.com/blader/humanizer) skill. Tests:
+`python3 -m unittest discover -s hooks`.
+
 ## Mods
 
 The marketplace also carries a mod, a separate plugin installed on its own.
@@ -95,6 +110,9 @@ lodestar/
 ├── .claude-plugin/
 │   ├── plugin.json         # plugin manifest
 │   └── marketplace.json    # marketplace catalog: lodestar ("./") and each mod
+├── hooks/
+│   ├── hooks.json          # PreToolUse: humanizer before sending
+│   └── require_humanizer.py
 ├── skills/
 │   └── <skill>/SKILL.md
 └── mods/
