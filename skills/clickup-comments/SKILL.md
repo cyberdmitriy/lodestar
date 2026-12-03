@@ -1,6 +1,6 @@
 ---
 name: clickup-comments
-description: Use when about to post or draft a comment on a ClickUp task/ticket — replying to a question, giving a status update, or reporting what shipped. Ensures the comment is written in first person as Dmitry, short and in plain English that stays concrete (names services, environments and releases, says where a result can be checked, no code), opens with an @mention of the person it addresses in a way that fits the thread ("Hey", "Btw" or straight in, never the same opening twice in a row), links every ticket it names, refers only to what the reader can see and reports item by item without restating what the ticket asked for, polished with the humanizer skill, shown as a draft first, and posted only after Dmitry's explicit OK.
+description: Use when about to post or draft a comment on a ClickUp task/ticket — replying to a question, giving a status update, or reporting what shipped. Ensures the comment is written in first person as Dmitry, short and in the simplest English for non-native readers (a colon only before a list, no dashes) that stays concrete (names services, environments and releases, says where a result can be checked, no code), opens with an @mention of the person it addresses in a way that fits the thread ("Hey", "Btw" or straight in, never the same opening twice in a row), links every ticket it names, refers only to what the reader can see and reports item by item without restating what the ticket asked for, polished with the humanizer skill, shown as a draft first, and posted only after Dmitry's explicit OK.
 ---
 
 # ClickUp Comments
@@ -15,6 +15,14 @@ How to draft and post comments on ClickUp tickets.
   the sentence before it, or retells the thread. Several results or items: a
   list, one short line each. The comment's purpose decides its shape (status
   report, answer, question, heads-up); there is no fixed template.
+- **The simplest English, no colons or dashes.** Most readers are not
+  native speakers. Write the simplest correct English, even if it looks
+  primitive: short sentences, one fact each, the most common words, no
+  idioms, no abbreviations such as "e.g." or "FYI". Use a colon only when a
+  list follows it. Use no dash as punctuation (em dash, en dash, a hyphen
+  used as a dash), except to mark direct speech where it is really needed.
+  Hyphens inside words ("members-only") stay. Name these limits when the
+  draft goes through the humanizer (Dmitry, chat 2026-12-03).
 - **Plain language, no code.** No code blocks, no stack traces. Explain *what
   changed and what it means*, not *how it was implemented*. The reader is a
   PM/stakeholder, not an engineer.
@@ -89,8 +97,8 @@ How to draft and post comments on ClickUp tickets.
   "nice to have" ideas go to the report or a separate ticket, not here.
 - **Report item by item, without restating the items.** When the ticket or
   the reader's comment lists what is needed, answer with a list in the same
-  order, one short line per item: "1. Done.", "2. Done.", "3. Not done: <why,
-  or the blocker>. <the question that unblocks it>". Name an item by its
+  order, one short line per item: "1. Done.", "2. Done.", "3. Not done,
+  <why, or the blocker>. <the question that unblocks it>". Name an item by its
   number, or by a few words of it when the request is not numbered; do not
   copy its description back. Optional: when an item was described vaguely or
   at length, one concrete line on how it now works ("2. Done, the export runs
@@ -100,7 +108,7 @@ How to draft and post comments on ClickUp tickets.
   the spec, e.g. the section statuses a project's workflow sets at the start
   or the end of a ticket, add one line after the list: which sections, and
   their new status, each section number a link to it in the spec viewer:
-  "Spec: [5.1.2.2](<spec viewer URL>#5.1.2.2-training-category) and
+  "In the spec, [5.1.2.2](<spec viewer URL>#5.1.2.2-training-category) and
   [5.1.2.6](<spec viewer URL>#5.1.2.6-event-image) are now In Development."
   Write it only once the change is pushed and visible there.
 - **Make asks explicit.** When the task does need an answer or a decision,
@@ -124,11 +132,11 @@ Example, a status report with a question:
 
 ✅ Concrete
 > [@Anna](#user_mention#81344) I've deployed it to staging:
-> 1. Nightly export: done.
-> 2. Field Region: done.
-> 3. Region list: 12 regions, the five from the spec plus 7 I added. Does the client want others? Otherwise the list stays.
+> 1. The nightly export is done.
+> 2. The field Region is done.
+> 3. The region list has 12 regions, the five from the spec and 7 I added. Does the client want other regions? If not, the list stays as it is.
 >
-> Spec: [3.2](<spec viewer URL>#3.2-export) and [3.4](<spec viewer URL>#3.4-customer-form) are now Done.
+> In the spec, [3.2](<spec viewer URL>#3.2-export) and [3.4](<spec viewer URL>#3.4-customer-form) are now Done.
 
 One line per item of the ticket, in its order. Items 1 and 2 are done as
 asked, so they say only "done"; item 3 differs from the spec and needs an
