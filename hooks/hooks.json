@@ -1,5 +1,5 @@
 {
-  "description": "lodestar: text for other people goes through the humanizer skill before a tool sends it",
+  "description": "lodestar: text for other people goes through the humanizer skill before a tool sends it, and has no em or en dash",
   "hooks": {
     "PreToolUse": [
       {

@@ -11,8 +11,13 @@ typing a /humanizer command. What counts as "sent": an earlier call of one of th
 succeeded. So one humanizer run covers one message, however many turns lie between the run and the
 send (draft, humanizer, show, Dmitry's OK, send).
 
+It also denies text with an em dash or en dash used as punctuation (Dmitry, chat 2026-12-03: messages
+for people use a dash only for direct speech). Not counted: code (fenced blocks and inline spans),
+quoted lines (starting with ">"), and a dash at the start of a line, which marks direct speech.
+
 Limits: it checks that the humanizer ran, not that the text sent is the humanizer's output; a draft
-that Dmitry posts by hand never reaches a tool, so no hook sees it.
+that Dmitry posts by hand never reaches a tool, so no hook sees it. Colons used outside a list are
+also against the rule, but times, links and emoji codes make them impossible to tell apart here.
 """
 
 import json
@@ -58,6 +63,46 @@ REASON = (
     "to the user and wait for an explicit OK before you call this tool again; "
     "if it changes nothing, call the tool again with the same text."
 )
+
+
+DASH = re.compile("[—–]")
+FENCED_CODE = re.compile(r"```.*?```", re.S)
+INLINE_CODE = re.compile(r"`[^`\n]*`")
+
+DASH_REASON = (
+    "Text for other people has no em dash or en dash (lodestar rule: a dash only for direct speech). "
+    "Rewrite each sentence below with a period, a comma, \"because\" or \"so\", run the humanizer "
+    "skill on the new text, show it to the user and wait for an explicit OK before you call this "
+    "tool again. Sentences with a dash: "
+)
+
+
+def strings_in(value):
+    """Every string inside a tool input, however deeply nested."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from strings_in(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings_in(item)
+
+
+def dash_lines(tool_input):
+    """Lines of the text that use an em or en dash as punctuation."""
+    found = []
+    for text in strings_in(tool_input):
+        for line in FENCED_CODE.sub("", text).splitlines():
+            rest = line.strip()
+            if rest.startswith(">"):
+                continue
+            rest = INLINE_CODE.sub("", rest)
+            if DASH.match(rest):
+                rest = rest[1:]
+            if DASH.search(rest):
+                found.append(line.strip())
+    return found
 
 
 def split_mcp(name):
@@ -152,8 +197,13 @@ def humanized_since_last_send(path):
 
 def decide(hook_input):
     """None to allow, or the reason to deny."""
-    if not is_message_tool(hook_input.get("tool_name", ""), hook_input.get("tool_input")):
+    tool_input = hook_input.get("tool_input")
+    if not is_message_tool(hook_input.get("tool_name", ""), tool_input):
         return None
+    dashes = dash_lines(tool_input)
+    if dashes:
+        shown = [line if len(line) <= 120 else line[:117] + "..." for line in dashes[:3]]
+        return DASH_REASON + " | ".join(shown)
     transcript_path = hook_input.get("transcript_path")
     try:
         path = load_active_path(transcript_path)

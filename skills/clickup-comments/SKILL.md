@@ -15,14 +15,18 @@ How to draft and post comments on ClickUp tickets.
   the sentence before it, or retells the thread. Several results or items: a
   list, one short line each. The comment's purpose decides its shape (status
   report, answer, question, heads-up); there is no fixed template.
-- **The simplest English, no colons or dashes.** Most readers are not
-  native speakers. Write the simplest correct English, even if it looks
-  primitive: short sentences, one fact each, the most common words, no
-  idioms, no abbreviations such as "e.g." or "FYI". Use a colon only when a
-  list follows it. Use no dash as punctuation (em dash, en dash, a hyphen
-  used as a dash), except to mark direct speech where it is really needed.
-  Hyphens inside words ("members-only") stay. Name these limits when the
-  draft goes through the humanizer (Dmitry, chat 2026-12-03).
+- **Simple English for non-native readers.** Most readers are not native
+  speakers, so write simple, even primitive English. Words at level B1, the
+  common ones people learn first ("check", not "verify"). Work terms the
+  reader knows stay (token, deploy, stage). Sentences up to about 20 words,
+  one idea each. "e.g.", "etc.", "btw", "FYI" and "ASAP" are fine; write
+  "i.e.", "IMO", "AFAIK", "IIRC" and "TBH" out in words. Short verb forms
+  ("don't", "it's") are fine. A colon only when a list follows it. No dash
+  (em dash, en dash, a hyphen used as a dash) except to mark direct speech;
+  hyphens inside words ("members-only") stay. Brackets are fine; no
+  semicolons, no "and/or". Name these limits when the draft goes through
+  the humanizer. The plugin's hook refuses to post a comment with an em or
+  en dash outside code (Dmitry, chat 2026-12-03).
 - **Plain language, no code.** No code blocks, no stack traces. Explain *what
   changed and what it means*, not *how it was implemented*. The reader is a
   PM/stakeholder, not an engineer.

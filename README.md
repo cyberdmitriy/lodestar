@@ -43,6 +43,10 @@ GitLab issue and MR descriptions. It reads the session transcript and denies the
 humanizer skill (a `Skill` call, or a `/humanizer` command) ran after the last message that was sent.
 One run covers one message. Messages to other Claude sessions (`mcp__ccd_*`) are not checked.
 
+The same hook denies text with an em dash or en dash used as punctuation: messages for people use a
+dash only for direct speech. Code, quoted lines (starting with `>`) and a dash at the start of a line
+do not count. Colons are not checked (times, links and emoji codes look the same).
+
 It checks that the humanizer ran, not that the text sent is its output, and a draft posted by hand
 never reaches a tool. Needs the [humanizer](https://github.com/blader/humanizer) skill. Tests:
 `python3 -m unittest discover -s hooks`.

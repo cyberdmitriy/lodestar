@@ -138,6 +138,51 @@ class Decide(unittest.TestCase):
         self.assertTrue(reason.startswith(rh.REASON))
 
 
+class Dashes(unittest.TestCase):
+    def humanized(self):
+        t = Transcript()
+        t.user("send it")
+        t.humanizer("h1")
+        return t
+
+    def test_em_dash_denies_even_after_humanizer(self):
+        reason = decide(self.humanized(), tool_input={"text": "The logout — sadly — failed."})
+        self.assertTrue(reason.startswith(rh.DASH_REASON))
+        self.assertIn("The logout", reason)
+
+    def test_en_dash_denies(self):
+        reason = decide(self.humanized(), tool_input={"text": "Pages 10–12 are new."})
+        self.assertTrue(reason.startswith(rh.DASH_REASON))
+
+    def test_nested_field_is_checked(self):
+        reason = decide(self.humanized(), tool_input={"blocks": [{"text": "Done — see stage."}]})
+        self.assertTrue(reason.startswith(rh.DASH_REASON))
+
+    def test_dash_without_humanizer_names_the_dash(self):
+        t = Transcript()
+        t.user("send it")
+        self.assertTrue(decide(t, tool_input={"text": "a — b"}).startswith(rh.DASH_REASON))
+
+    def test_allowed_places(self):
+        text = "\n".join([
+            "The setting is `bw—x` in the admin.",
+            "```",
+            "error — timeout",
+            "```",
+            "> Jannis wrote: it works — mostly.",
+            "— Is it live? he asked.",
+            "Hyphens in members-only stay.",
+        ])
+        self.assertIsNone(decide(self.humanized(), tool_input={"text": text}))
+
+    def test_second_dash_in_direct_speech_line_denies(self):
+        reason = decide(self.humanized(), tool_input={"text": "— Is it live? — he asked."})
+        self.assertTrue(reason.startswith(rh.DASH_REASON))
+
+    def test_non_message_tool_ignores_dashes(self):
+        self.assertIsNone(decide(Transcript(), tool_name="Bash", tool_input={"command": "echo —"}))
+
+
 class AsCommand(unittest.TestCase):
     def run_hook(self, payload):
         return subprocess.run([sys.executable, "-I", HOOK], input=json.dumps(payload),
