@@ -1,6 +1,6 @@
 ---
 name: clickup-comments
-description: Use when about to post or draft a comment on a ClickUp task/ticket — replying to a question, giving a status update, or reporting what shipped. Ensures the comment is written in first person as Dmitry, short and in the simplest English for non-native readers (a colon only before a list, no dashes) that stays concrete (names services, environments and releases, says where a result can be checked, no code), opens with an @mention of the person it addresses in a way that fits the thread ("Hey", "Btw" or straight in, never the same opening twice in a row), links every ticket it names, refers only to what the reader can see and reports item by item without restating what the ticket asked for, polished with the humanizer skill, shown as a draft first, and posted only after Dmitry's explicit OK.
+description: Use when about to post or draft a comment on a ClickUp task/ticket — replying to a question, giving a status update, or reporting what shipped. Ensures the comment is written in first person as Dmitry, short and in the simplest English for non-native readers (a colon only before a list, no dashes) that stays concrete (names services, environments and releases, says where a result can be checked, no code), opens with an @mention of the person it addresses in a way that fits the thread ("Hey", "Btw" or straight in, never the same opening twice in a row), links every ticket it names, refers only to what the reader can see, never repeats what the thread or the reader's own work already says, keeps only what the reader needs for their question, and reports item by item without restating what the ticket asked for, polished with the humanizer skill, shown as a draft first, and posted only after Dmitry's explicit OK.
 ---
 
 # ClickUp Comments
@@ -51,6 +51,31 @@ How to draft and post comments on ClickUp tickets.
   notes, code and code comments, commit messages, another person's own
   question numbers and internal decision IDs are invisible to them. Leave
   such a reference out; if the point matters, say it in plain words.
+- **Think of the reader first.** Before the draft, answer three questions:
+  who reads it, what they know already (the thread, their own work), what
+  their question or problem is. The comment is as short as possible, but the
+  reader must understand it without asking back.
+- **Do not repeat what the reader knows.** Something said in the thread:
+  name the person ("As Anna wrote, …") and write only what is new. In
+  another ticket, link the original comment instead of the name. The
+  reader's own work (their merge request, code, comment): point to it, never
+  retell what it does, because they wrote it. Exception: the exact place
+  that causes a problem.
+- **Context depends on the reader.** A person who took part in the
+  discussion gets none. A new person in the thread, a new ticket, or a topic
+  older than about a week gets one or two sentences: what the problem is and
+  where. Only when the thread does not say it above.
+- **Keep a sentence only if the reader needs it.** Test: without it, would
+  the reader understand or do something differently about their question?
+  Out by default: dates and times, who did what, how it was found, the
+  technical cause. In only when the reader asks, or when it changes what
+  they do ("test after 15:00"). What readers usually need:
+  - a tester: the fact, where to check, what to test ("these users were not
+    moved to the database", without the dates of the deploy and the backup);
+  - a PM: the fact, what it changes for the client or the schedule, the next
+    step;
+  - a developer: also the technical cause, in words (see "Plain language, no
+    code").
 - **Always write in English**, regardless of the ticket's language.
 - **The opening fits the thread.** Look at Dmitry's last comment in this
   ticket (step 1) and pick one:
@@ -94,7 +119,9 @@ How to draft and post comments on ClickUp tickets.
 - **Lead with the outcome.** Put the answer or result in the first sentence;
   details after.
 - **Answer the question directly** when the comment is a reply — don't build
-  up to it.
+  up to it. After the answer, only what the reader needs to use it: where to
+  check, what to do next. Something important they did not ask (a risk, a
+  blocker for them) gets one line at the end. Nothing else.
 - **Stay on the task.** Report the result of the task. Do not retell the
   ticket or earlier comments. Add a question, decision or proposal only when
   the task needs it to be finished or to move forward; side findings and

@@ -26,7 +26,7 @@ All skills are invoked as `/lodestar:<skill>`.
 | visual-tuner | `/lodestar:visual-tuner` | Interactive HTML tuner for CSS values that are hard to hit by eye; send back the exact values |
 | bookmarks | `/lodestar:bookmarks` | Search, file, audit and reorganize Chrome bookmarks via a sidecar index |
 | clickup-tasks | `/lodestar:clickup-tasks` | Draft and create ClickUp tasks to board convention |
-| clickup-comments | `/lodestar:clickup-comments` | Draft and post ClickUp comments in the simplest English, without colons or dashes |
+| clickup-comments | `/lodestar:clickup-comments` | Draft and post ClickUp comments in the simplest English, without colons or dashes, with only what the reader needs |
 | pm-report | `/lodestar:pm-report` | Plain-language, non-technical session report for a PM |
 | visual-report | `/lodestar:visual-report` | Polished HTML report from data or findings, as an Artifact link or a local file |
 | explain | `/lodestar:explain` | Developer-facing walkthrough of a change, mechanism, bug, task, decision or concept, on one concrete example |
